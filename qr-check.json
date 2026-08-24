@@ -1,0 +1,237 @@
+{
+ "audio": {
+  "01": {
+   "es": {
+    "code": "s618",
+    "url": "https://swiy.co/s618",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/01.html"
+   },
+   "en": {
+    "code": "s616",
+    "url": "https://swiy.co/s616",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/01.html"
+   }
+  },
+  "02": {
+   "es": {
+    "code": "s619",
+    "url": "https://swiy.co/s619",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/02.html"
+   },
+   "en": {
+    "code": "s61C",
+    "url": "https://swiy.co/s61C",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/02.html"
+   }
+  },
+  "03": {
+   "es": {
+    "code": "s61D",
+    "url": "https://swiy.co/s61D",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/03.html"
+   },
+   "en": {
+    "code": "s61E",
+    "url": "https://swiy.co/s61E",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/03.html"
+   }
+  },
+  "04": {
+   "es": {
+    "code": "s61I",
+    "url": "https://swiy.co/s61I",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/04.html"
+   },
+   "en": {
+    "code": "s61A",
+    "url": "https://swiy.co/s61A",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/04.html"
+   }
+  },
+  "05": {
+   "es": {
+    "code": "s61M",
+    "url": "https://swiy.co/s61M",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/05.html"
+   },
+   "en": {
+    "code": "s61L",
+    "url": "https://swiy.co/s61L",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/05.html"
+   }
+  },
+  "06": {
+   "es": {
+    "code": "s61J",
+    "url": "https://swiy.co/s61J",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/06.html"
+   },
+   "en": {
+    "code": "s61H",
+    "url": "https://swiy.co/s61H",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/06.html"
+   }
+  },
+  "07": {
+   "es": {
+    "code": "s61F",
+    "url": "https://swiy.co/s61F",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/07.html"
+   },
+   "en": {
+    "code": "s61G",
+    "url": "https://swiy.co/s61G",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/07.html"
+   }
+  },
+  "08": {
+   "es": {
+    "code": "s614",
+    "url": "https://swiy.co/s614",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/08.html"
+   },
+   "en": {
+    "code": "s613",
+    "url": "https://swiy.co/s613",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/08.html"
+   }
+  },
+  "09": {
+   "es": {
+    "code": "s60Z",
+    "url": "https://swiy.co/s60Z",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/09.html"
+   },
+   "en": {
+    "code": "s60Y",
+    "url": "https://swiy.co/s60Y",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/09.html"
+   }
+  },
+  "10": {
+   "es": {
+    "code": "s612",
+    "url": "https://swiy.co/s612",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/10.html"
+   },
+   "en": {
+    "code": "s611",
+    "url": "https://swiy.co/s611",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/10.html"
+   }
+  },
+  "11": {
+   "es": {
+    "code": "s60V",
+    "url": "https://swiy.co/s60V",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/11.html"
+   },
+   "en": {
+    "code": "s60W",
+    "url": "https://swiy.co/s60W",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/11.html"
+   }
+  },
+  "12": {
+   "es": {
+    "code": "s60R",
+    "url": "https://swiy.co/s60R",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/12.html"
+   },
+   "en": {
+    "code": "s60U",
+    "url": "https://swiy.co/s60U",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/12.html"
+   }
+  },
+  "13": {
+   "es": {
+    "code": "s610",
+    "url": "https://swiy.co/s610",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/es/13.html"
+   },
+   "en": {
+    "code": "s60_",
+    "url": "https://swiy.co/s60_",
+    "ok": true,
+    "real": "clotitec.github.io/bareyo-audioguias/en/13.html"
+   }
+  }
+ },
+ "tour": {
+  "01": {
+   "slug": "swiy.co/s60D",
+   "url": "https://swiy.co/s60D",
+   "ok": true,
+   "real": "GX3uKCx4Y7Z",
+   "esperado": "GX3uKCx4Y7Z"
+  },
+  "02": {
+   "slug": "swiy.co/s607",
+   "url": "https://swiy.co/s607",
+   "ok": true,
+   "real": "irtzhtLNSEY",
+   "esperado": "irtzhtLNSEY"
+  },
+  "03": {
+   "slug": "swiy.co/s60H",
+   "url": "https://swiy.co/s60H",
+   "ok": true,
+   "real": "ayHJDVioJ3J",
+   "esperado": "ayHJDVioJ3J"
+  },
+  "04": {
+   "slug": "swiy.co/s60A",
+   "url": "https://swiy.co/s60A",
+   "ok": true,
+   "real": "HhW2rUVukWt",
+   "esperado": "HhW2rUVukWt"
+  },
+  "05": {
+   "slug": "hi.switchy.io/_At4",
+   "url": "https://hi.switchy.io/_At4",
+   "ok": true,
+   "real": "Anrbfrk1r83",
+   "esperado": "Anrbfrk1r83"
+  },
+  "06": {
+   "slug": "swiy.co/s609",
+   "url": "https://swiy.co/s609",
+   "ok": true,
+   "real": "jRKb9SMvGgV",
+   "esperado": "jRKb9SMvGgV"
+  },
+  "07": {
+   "slug": "swiy.co/s604",
+   "url": "https://swiy.co/s604",
+   "ok": true,
+   "real": "xutAUpvDc7W",
+   "esperado": "xutAUpvDc7W"
+  }
+ }
+}
