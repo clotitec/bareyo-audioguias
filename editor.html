@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guiones de Bareyo</title>
+<meta name="description" content="Editor de los 26 guiones de audioguía y de los prompts de música antes de generarlos con ElevenLabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap">
+<style>
+  :root{
+    --ground:#EEF1EC; --surface:#FFFFFF; --surface-2:#F6F8F5;
+    --ink:#16241C; --muted:#5C7064; --line:#D5DED7;
+    --brand:#2F5744; --brand-ink:#FFFFFF; --corten:#A6532A;
+    --header-bg:#2F5744; --header-ink:#FFFFFF;
+    --ok:#3F7A55; --warn:#B7791F; --crit:#A33A2A;
+    --chip:#E3EAE4; --flag:#FBEFD6; --flag-ink:#7A5410;
+    --shadow:0 1px 2px rgba(22,36,28,.06), 0 6px 18px rgba(22,36,28,.06);
+    --r:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#101A15; --surface:#1A2721; --surface-2:#16211B;
+      --ink:#E4EDE6; --muted:#8FA898; --line:#2C3D34;
+      --brand:#7FB396; --brand-ink:#0E1712; --corten:#E08E5A;
+      --header-bg:#16281F; --header-ink:#E4EDE6;
+      --ok:#6FBF8B; --warn:#DCA53F; --crit:#E0715C;
+      --chip:#243830; --flag:#3B3018; --flag-ink:#EBC77A;
+      --shadow:none;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#101A15; --surface:#1A2721; --surface-2:#16211B;
+    --ink:#E4EDE6; --muted:#8FA898; --line:#2C3D34;
+    --brand:#7FB396; --brand-ink:#0E1712; --corten:#E08E5A;
+    --header-bg:#16281F; --header-ink:#E4EDE6;
+    --ok:#6FBF8B; --warn:#DCA53F; --crit:#E0715C;
+    --chip:#243830; --flag:#3B3018; --flag-ink:#EBC77A;
+    --shadow:none;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;background:var(--ground);color:var(--ink);
+    font-family:Archivo,"Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums;
+  }
+  .shell{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+  header.top{background:var(--header-bg);color:var(--header-ink);padding:30px 0 26px;margin-bottom:22px}
+  header.top .shell{padding-bottom:0}
+  .eyebrow{margin:0;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.7rem,4.2vw,2.5rem);
+     line-height:1.1;margin:.28em 0 .18em;text-wrap:balance}
+  .lede{margin:0;max-width:66ch;font-size:.95rem;opacity:.85}
+
+  .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--surface);
+       border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:20px;
+       box-shadow:var(--shadow);position:sticky;top:0;z-index:6}
+  .lbl{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .stat{display:flex;gap:6px;align-items:baseline}
+  .stat b{font-family:Fraunces,Georgia,serif;font-size:1.15rem}
+  button{font:inherit;color:inherit}
+  .btn{background:var(--surface-2);border:1px solid var(--line);border-radius:99px;
+       padding:6px 14px;cursor:pointer;font-size:.85rem;font-weight:500}
+  .btn:hover{border-color:var(--brand)}
+  .btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  .btn[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  :focus-visible{outline:2.5px solid var(--corten);outline-offset:2px;border-radius:6px}
+  .grow{flex:1 1 auto}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);
+        border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+  .card[data-done="1"]{border-left-color:var(--ok)}
+  .card.hide{display:none}
+  .head{display:flex;gap:13px;align-items:center;padding:13px 16px}
+  .num{width:34px;height:34px;flex:0 0 auto;border-radius:9px;background:var(--chip);color:var(--brand);
+       display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:700}
+  .card[data-kind="casona"] .num{color:var(--corten)}
+  .head h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.1rem;margin:0;flex:1 1 auto}
+  .kind{font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+        padding:4px 9px;border-radius:99px;background:var(--chip);color:var(--muted)}
+
+  .cols{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+  @media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+  .pane{background:var(--surface);padding:13px 16px 15px}
+  .pane.music{background:var(--surface-2)}
+  @media(min-width:900px){.pane.music{grid-column:1 / -1}}
+  .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
+  .tag{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .count{font-size:.78rem;color:var(--muted)}
+  .count.bad{color:var(--warn);font-weight:600}
+  textarea{width:100%;font:inherit;font-size:.9rem;line-height:1.6;color:var(--ink);
+           background:var(--surface);border:1px solid var(--line);border-radius:9px;
+           padding:10px 12px;resize:vertical;min-height:170px}
+  .pane.music textarea{min-height:76px}
+  .flags{margin:7px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .flags .fl{background:var(--flag);color:var(--flag-ink);border-radius:99px;
+             padding:2px 9px;font-size:.76rem;font-weight:600}
+  .flags .none{color:var(--muted);font-size:.76rem}
+  .prow{display:flex;gap:8px;align-items:center;margin-top:9px}
+  audio{height:32px;flex:1 1 auto;min-width:0}
+
+  .note{margin:24px 0 0;padding:14px 16px;border-radius:var(--r);background:var(--surface);
+        border:1px solid var(--line);border-left:4px solid var(--warn);font-size:.87rem;color:var(--muted)}
+  .note b{color:var(--ink)}
+  #loading{padding:40px 0;text-align:center;color:var(--muted)}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell">
+    <p class="eyebrow">Ayuntamiento de Bareyo &middot; Cantabria</p>
+    <h1>Guiones de Bareyo</h1>
+    <p class="lede">Los 26 guiones recuperados del audio actual y el prompt de música de cada punto. Corrige, aprueba y exporta: solo se manda a generar lo aprobado. Los cambios se guardan en este navegador.</p>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="bar">
+    <div class="stat"><span class="lbl">Aprobados</span><b id="s-ok">0</b><span class="lbl">de 39</span></div>
+    <div class="stat"><span class="lbl">Por revisar</span><b id="s-flag">0</b></div>
+    <div class="grow"></div>
+    <button class="btn" data-f="all" aria-pressed="true">Todos</button>
+    <button class="btn" data-f="pending" aria-pressed="false">Sin aprobar</button>
+    <button class="btn" data-f="flagged" aria-pressed="false">Con dudas</button>
+    <button class="btn" id="copy">Copiar JSON</button>
+    <button class="btn primary" id="dl">Descargar</button>
+  </div>
+
+  <div id="loading">Cargando guiones…</div>
+  <div id="list"></div>
+
+  <p class="note">
+    <b>De dónde salen estos textos.</b> El guion original no se guardó en su día, así que
+    se ha recuperado transcribiendo el mp3 que está publicado. Ya se han corregido
+    automáticamente 32 nombres propios mal transcritos, pero quedan otros que solo tú
+    puedes resolver: aparecen marcados en ámbar bajo cada texto.
+    <b>Objetivo de duración:</b> 60&ndash;90&nbsp;s &mdash; unas 130&ndash;195 palabras en
+    castellano y 155&ndash;235 en inglés.
+  </p>
+</div>
+
+<script>
+const KEY = "bareyo-guiones-v1";
+// palabras que casi seguro estan mal transcritas
+const SUSPECT = ["Cubilas","Guemis","Guemes","Mijarrazo","Sopollo","Pedroco","Solorsano",
+  "Solórthano","Solorthano","Póvez","Pobés","Hontania","Hontanila","Ontanilla","Cisnierra",
+  "Cisñega","Lúrcia","Quintres","Quintress","Shia","Thanu","Turz","Tomate","Icarera","Navar",
+  "Solor","Varello","Barreo","Berejo","Bereo","Baraeo","Yavad","Aho","Cassona","Monisterio",
+  "despliera","Barello","Kubilas","Kubias","Sopoy","Mijaraso"];
+// palabras/s medidas sobre el audio actual
+const WPS = {es: 2.15, en: 2.60};
+const RANGE = {es: [130,195], en: [155,235]};
+
+let data = {}, store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { store = {}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+function rec(k){ return store[k] || (store[k] = {}); }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const words = t => (t.trim().match(/\S+/g) || []).length;
+const flagsIn = t => SUSPECT.filter(w => new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(t));
+
+function val(k, field){
+  const r = rec(k);
+  return (r[field] !== undefined) ? r[field] : data[k][field];
+}
+
+function render(){
+  document.getElementById("loading").style.display = "none";
+  document.getElementById("list").innerHTML = Object.keys(data).sort().map(k => {
+    const s = data[k];
+    const pane = (lang) => {
+      const t = val(k, lang);
+      return `<div class="pane" data-k="${k}" data-lang="${lang}">
+        <div class="ph">
+          <span class="tag">${lang === "es" ? "Castellano" : "English"}</span>
+          <span class="count" data-count></span>
+        </div>
+        <textarea data-field="${lang}">${esc(t)}</textarea>
+        <p class="flags" data-flags></p>
+        <div class="prow">
+          <audio controls preload="none" src="${s.files ? s.files[lang] : ""}"></audio>
+          <button class="btn" data-ap="${lang}">Aprobar</button>
+        </div>
+      </div>`;
+    };
+    return `<article class="card" data-k="${k}" data-kind="${s.tipo}">
+      <div class="head">
+        <div class="num">${k}</div>
+        <h2>${esc(s.nombre)}</h2>
+        <span class="kind">${s.tipo}</span>
+      </div>
+      <div class="cols">
+        ${pane("es")}${pane("en")}
+        <div class="pane music" data-k="${k}" data-lang="musica">
+          <div class="ph"><span class="tag">Música de fondo &mdash; prompt</span></div>
+          <textarea data-field="musica">${esc(val(k,"musica"))}</textarea>
+          <div class="prow"><span class="grow"></span><button class="btn" data-ap="musica">Aprobar</button></div>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  document.querySelectorAll(".pane").forEach(updatePane);
+  refresh();
+}
+
+function updatePane(p){
+  const k = p.dataset.k, lang = p.dataset.lang;
+  const ta = p.querySelector("textarea");
+  const t = ta.value;
+  const cEl = p.querySelector("[data-count]");
+  if (cEl){
+    const n = words(t), [lo,hi] = RANGE[lang], secs = Math.round(n / WPS[lang]);
+    cEl.textContent = `${n} palabras · ~${secs}s`;
+    cEl.classList.toggle("bad", n < lo || n > hi);
+  }
+  const fEl = p.querySelector("[data-flags]");
+  if (fEl){
+    const f = flagsIn(t);
+    fEl.innerHTML = f.length
+      ? `<span class="lbl">Revisar</span>` + f.map(w => `<span class="fl">${esc(w)}</span>`).join("")
+      : `<span class="none">Sin palabras dudosas</span>`;
+  }
+  const ap = p.querySelector("[data-ap]");
+  if (ap) ap.setAttribute("aria-pressed", String(!!(rec(k)["ap_"+lang])));
+}
+
+function refresh(){
+  let ok = 0, fl = 0;
+  Object.keys(data).forEach(k => {
+    ["es","en","musica"].forEach(f => { if (rec(k)["ap_"+f]) ok++; });
+    ["es","en"].forEach(f => { fl += flagsIn(val(k,f)).length; });
+    const card = document.querySelector(`.card[data-k="${k}"]`);
+    if (card) card.dataset.done = (["es","en","musica"].every(f => rec(k)["ap_"+f])) ? "1" : "0";
+  });
+  document.getElementById("s-ok").textContent = ok;
+  document.getElementById("s-flag").textContent = fl;
+}
+
+document.addEventListener("input", e => {
+  const ta = e.target.closest("textarea[data-field]");
+  if (!ta) return;
+  const p = ta.closest(".pane");
+  rec(p.dataset.k)[ta.dataset.field] = ta.value;
+  save(); updatePane(p); refresh();
+});
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ap]");
+  if (b){
+    const p = b.closest(".pane"), k = p.dataset.k, f = b.dataset.ap;
+    const r = rec(k); r["ap_"+f] = !r["ap_"+f];
+    save(); updatePane(p); refresh(); applyFilter();
+    return;
+  }
+  const fb = e.target.closest("[data-f]");
+  if (fb){
+    filter = fb.dataset.f;
+    document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === fb)));
+    applyFilter();
+  }
+});
+
+let filter = "all";
+function applyFilter(){
+  document.querySelectorAll(".card").forEach(c => {
+    const k = c.dataset.k;
+    const done = ["es","en","musica"].every(f => rec(k)["ap_"+f]);
+    const hasFlags = ["es","en"].some(f => flagsIn(val(k,f)).length > 0);
+    const show = filter === "all" ? true : filter === "pending" ? !done : hasFlags;
+    c.classList.toggle("hide", !show);
+  });
+}
+
+function exportData(){
+  const out = {};
+  Object.keys(data).sort().forEach(k => {
+    const r = rec(k);
+    out[k] = {
+      nombre: data[k].nombre, tipo: data[k].tipo,
+      es: val(k,"es"), en: val(k,"en"), musica: val(k,"musica"),
+      aprobado: {es: !!r.ap_es, en: !!r.ap_en, musica: !!r.ap_musica}
+    };
+  });
+  return JSON.stringify(out, null, 1);
+}
+document.getElementById("copy").addEventListener("click", async () => {
+  const b = document.getElementById("copy");
+  try { await navigator.clipboard.writeText(exportData()); b.textContent = "Copiado"; }
+  catch(e){ b.textContent = "No se pudo copiar"; }
+  setTimeout(() => b.textContent = "Copiar JSON", 1800);
+});
+document.getElementById("dl").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([exportData()], {type:"application/json"}));
+  a.download = "guiones-bareyo.json";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+fetch("guiones.json")
+  .then(r => r.json())
+  .then(j => { data = j; render(); })
+  .catch(e => {
+    document.getElementById("loading").textContent =
+      "No se pudieron cargar los guiones. Abre esta página desde clotitec.github.io, no como archivo local.";
+  });
+</script>
+</body>
+</html>
