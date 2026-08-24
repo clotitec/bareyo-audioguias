@@ -188,12 +188,12 @@ document.getElementById("list").innerHTML = SITES.map(([n,name,kind]) => {
       <span class="tag">${f.tag}</span>
       <div class="fld">
         <div class="cap">Enlace corto · va en el QR</div>
-        <div class="val"><code>${esc(f.corto)}</code>
+        <div class="val"><code title="${esc(f.corto)}">${esc(f.corto)}</code>
           <button class="cp" data-copy="${esc(f.corto)}">Copiar</button></div>
       </div>
       <div class="fld">
         <div class="cap">Destino · pegar en switchy</div>
-        <div class="val"><code>${esc(f.destino)}</code>
+        <div class="val"><code title="${esc(f.destino)}">${esc(f.destino)}</code>
           <button class="cp" data-copy="${esc(f.destino)}">Copiar</button></div>
       </div>
       <div class="act">
