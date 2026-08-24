@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escucha de Bareyo</title>
+<meta name="description" content="Consola de revisión de las 26 audioguías ES/EN de los tótems de Bareyo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap">
+<style>
+  :root{
+    --ground:#EEF1EC; --surface:#FFFFFF; --surface-2:#F6F8F5;
+    --ink:#16241C; --muted:#5C7064; --line:#D5DED7;
+    --brand:#2F5744; --brand-ink:#FFFFFF; --corten:#A6532A;
+    --ok:#3F7A55; --warn:#B7791F; --crit:#A33A2A;
+    --chip:#E3EAE4;
+    --shadow:0 1px 2px rgba(22,36,28,.06), 0 6px 18px rgba(22,36,28,.06);
+    --r:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#101A15; --surface:#1A2721; --surface-2:#16211B;
+      --ink:#E4EDE6; --muted:#8FA898; --line:#2C3D34;
+      --brand:#7FB396; --brand-ink:#0E1712; --corten:#E08E5A;
+      --ok:#6FBF8B; --warn:#DCA53F; --crit:#E0715C;
+      --chip:#243830;
+      --shadow:none;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#101A15; --surface:#1A2721; --surface-2:#16211B;
+    --ink:#E4EDE6; --muted:#8FA898; --line:#2C3D34;
+    --brand:#7FB396; --brand-ink:#0E1712; --corten:#E08E5A;
+    --ok:#6FBF8B; --warn:#DCA53F; --crit:#E0715C;
+    --chip:#243830;
+    --shadow:none;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--ground); color:var(--ink);
+    font-family:Archivo,"Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.55;
+    font-variant-numeric:tabular-nums;
+  }
+  .shell{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+
+  /* ---------- cabecera ---------- */
+  header.top{
+    background:var(--brand); color:var(--brand-ink);
+    padding:30px 0 26px; margin-bottom:24px;
+  }
+  header.top .shell{padding-bottom:0}
+  .eyebrow{
+    margin:0; font-size:.72rem; font-weight:600; letter-spacing:.2em;
+    text-transform:uppercase; opacity:.75;
+  }
+  h1{
+    font-family:Fraunces,Georgia,serif; font-weight:600;
+    font-size:clamp(1.7rem,4.2vw,2.5rem); line-height:1.1;
+    margin:.28em 0 .18em; text-wrap:balance;
+  }
+  .lede{margin:0;max-width:62ch;font-size:.95rem;opacity:.85}
+
+  /* ---------- resumen ---------- */
+  .tiles{
+    display:grid; gap:12px; margin:22px 0 18px;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  }
+  .tile{
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--r); padding:14px 16px; box-shadow:var(--shadow);
+  }
+  .tile .k{
+    margin:0 0 4px; font-size:.68rem; font-weight:600; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted);
+  }
+  .tile .v{
+    margin:0; font-family:Fraunces,Georgia,serif; font-weight:600;
+    font-size:1.6rem; line-height:1.1;
+  }
+  .tile .v small{font-size:.9rem;font-weight:400;color:var(--muted);margin-left:.25em}
+  .meter{height:5px;border-radius:99px;background:var(--chip);margin-top:10px;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s ease}
+
+  /* ---------- barra de control ---------- */
+  .bar{
+    display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center;
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--r); padding:12px 16px; margin-bottom:22px;
+    box-shadow:var(--shadow);
+    position:sticky; top:0; z-index:5;
+  }
+  .bar .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .bar .lbl{
+    font-size:.68rem;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);margin-right:2px;
+  }
+  button{font:inherit;color:inherit}
+  .seg{
+    background:var(--surface-2); border:1px solid var(--line);
+    border-radius:99px; padding:5px 13px; cursor:pointer;
+    font-size:.85rem; font-weight:500; line-height:1.3;
+  }
+  .seg:hover{border-color:var(--brand)}
+  .seg[aria-pressed="true"]{
+    background:var(--brand); color:var(--brand-ink); border-color:var(--brand);
+  }
+  :focus-visible{outline:2.5px solid var(--corten);outline-offset:2px;border-radius:6px}
+
+  /* ---------- fichas ---------- */
+  .list{display:flex;flex-direction:column;gap:14px}
+  .card{
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden;
+    border-left:4px solid var(--line);
+  }
+  .card[data-state="ok"]{border-left-color:var(--ok)}
+  .card[data-state="issue"]{border-left-color:var(--crit)}
+  .card.hide{display:none}
+
+  .head{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:14px 16px 12px;
+  }
+  .num{
+    flex:0 0 auto; width:36px; height:36px; border-radius:9px;
+    background:var(--chip); color:var(--brand);
+    display:grid; place-items:center;
+    font-family:Fraunces,Georgia,serif; font-weight:700; font-size:1rem;
+  }
+  .card[data-kind="casona"] .num{color:var(--corten)}
+  .titles{flex:1 1 auto;min-width:0}
+  .titles h2{
+    font-family:Fraunces,Georgia,serif; font-weight:600;
+    font-size:1.12rem; line-height:1.25; margin:0; text-wrap:balance;
+  }
+  .titles .en{margin:2px 0 0;font-size:.84rem;color:var(--muted)}
+  .kind{
+    flex:0 0 auto; font-size:.66rem; font-weight:600; letter-spacing:.12em;
+    text-transform:uppercase; padding:4px 9px; border-radius:99px;
+    background:var(--chip); color:var(--muted);
+  }
+
+  .pair{
+    display:grid; gap:1px; background:var(--line);
+    border-top:1px solid var(--line);
+  }
+  @media(min-width:720px){ .pair{grid-template-columns:1fr 1fr} }
+  .track{background:var(--surface);padding:13px 16px 15px}
+  .track .tk{
+    display:flex;justify-content:space-between;align-items:baseline;
+    gap:10px;margin-bottom:8px;
+  }
+  .track .tag{
+    font-size:.68rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .track .dur{font-size:.8rem;color:var(--muted)}
+  .track .dur.out{color:var(--warn);font-weight:600}
+  audio{width:100%;height:36px;display:block}
+
+  .foot{
+    display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;
+    padding:12px 16px; border-top:1px solid var(--line);
+    background:var(--surface-2);
+  }
+  .foot .spacer{flex:1 1 auto}
+  a.link{
+    color:var(--brand); font-size:.83rem; font-weight:500;
+    text-decoration:none; border-bottom:1.5px solid transparent;
+  }
+  a.link:hover{border-bottom-color:var(--brand)}
+  a.link.tour{color:var(--corten)}
+  a.link.tour:hover{border-bottom-color:var(--corten)}
+  .mark{
+    background:transparent;border:1px solid var(--line);border-radius:99px;
+    padding:4px 11px;cursor:pointer;font-size:.8rem;font-weight:500;
+  }
+  .mark:hover{border-color:var(--muted)}
+  .mark[aria-pressed="true"].ok{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+  .mark[aria-pressed="true"].issue{background:var(--crit);border-color:var(--crit);color:var(--surface)}
+
+  .notes{padding:0 16px 14px;background:var(--surface-2)}
+  .notes textarea{
+    width:100%; min-height:52px; resize:vertical; font:inherit; font-size:.86rem;
+    color:var(--ink); background:var(--surface);
+    border:1px solid var(--line); border-radius:9px; padding:8px 10px;
+  }
+  .notes textarea::placeholder{color:var(--muted)}
+
+  .note-block{
+    margin:26px 0 0; padding:14px 16px; border-radius:var(--r);
+    background:var(--surface); border:1px solid var(--line);
+    border-left:4px solid var(--warn);
+    font-size:.87rem; color:var(--muted);
+  }
+  .note-block b{color:var(--ink)}
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell">
+    <p class="eyebrow">Ayuntamiento de Bareyo &middot; Cantabria</p>
+    <h1>Escucha de Bareyo</h1>
+    <p class="lede">Las 26 audioguías de los 13 tótems, en castellano e inglés. Escúchalas, marca cada una y deja notas: lo que anotes se guarda en este navegador.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <div class="tiles">
+    <div class="tile"><p class="k">Guías</p><p class="v" id="t-total">26</p></div>
+    <div class="tile"><p class="k">Duración total</p><p class="v" id="t-dur">—</p></div>
+    <div class="tile"><p class="k">Media por guía</p><p class="v" id="t-avg">—</p></div>
+    <div class="tile">
+      <p class="k">Revisadas</p>
+      <p class="v"><span id="t-done">0</span><small>de 26</small></p>
+      <div class="meter"><i id="t-meter"></i></div>
+    </div>
+    <div class="tile"><p class="k">Con incidencia</p><p class="v" id="t-issue">0</p></div>
+  </div>
+
+  <div class="bar">
+    <div class="grp">
+      <span class="lbl">Ver</span>
+      <button class="seg" data-filter="all" aria-pressed="true">Todas</button>
+      <button class="seg" data-filter="iglesia" aria-pressed="false">Iglesias</button>
+      <button class="seg" data-filter="casona" aria-pressed="false">Casonas</button>
+      <button class="seg" data-filter="pending" aria-pressed="false">Sin revisar</button>
+      <button class="seg" data-filter="issue" aria-pressed="false">Con incidencia</button>
+    </div>
+    <div class="spacer" style="flex:1 1 auto"></div>
+    <div class="grp">
+      <span class="lbl">Velocidad</span>
+      <button class="seg spd" data-rate="1" aria-pressed="true">1&times;</button>
+      <button class="seg spd" data-rate="1.25" aria-pressed="false">1,25&times;</button>
+      <button class="seg spd" data-rate="1.5" aria-pressed="false">1,5&times;</button>
+    </div>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <p class="note-block">
+    <b>Sobre el texto.</b> Los guiones se generaron y se convirtieron a voz, pero no se guardó
+    una copia en texto: para revisar el contenido hay que escuchar. Las voces son
+    Javier Olmedo (castellano) y Henry Beckett (inglés). Se marca en ámbar toda guía
+    que se salga del objetivo de 60&ndash;90&nbsp;segundos.
+  </p>
+
+</div>
+
+<script>
+const SITES = [
+  {n:"01", es:"Iglesia de Santa María de Bareyo", en:"Church of Santa María de Bareyo", f:"01-Iglesia-Santa-Maria-de-Bareyo", d:[87.6,77.5], m:"GX3uKCx4Y7Z"},
+  {n:"02", es:"Iglesia de San Martín de Tours",   en:"Church of San Martín de Tours",   f:"02-Iglesia-San-Martin-de-Tours",   d:[84.2,67.0], m:"irtzhtLNSEY"},
+  {n:"03", es:"Iglesia de San Vicente Mártir",    en:"Church of San Vicente Mártir",    f:"03-Iglesia-San-Vicente-Martir",    d:[83.3,74.8], m:"ayHJDVioJ3J"},
+  {n:"04", es:"Santuario de San Pedro de Sopoyo", en:"Sanctuary of San Pedro de Sopoyo",f:"04-Santuario-San-Pedro-Sopoyo",    d:[76.9,71.7], m:"HhW2rUVukWt"},
+  {n:"05", es:"Ermita de San Roque",              en:"Chapel of San Roque",             f:"05-Ermita-San-Roque",              d:[76.0,69.9], m:"Anrbfrk1r83"},
+  {n:"06", es:"Ermita de San Julián",             en:"Chapel of San Julián",            f:"06-Ermita-San-Julian",             d:[79.4,60.9], m:"jRKb9SMvGgV"},
+  {n:"07", es:"Convento de San Ildefonso",        en:"Convent of San Ildefonso",        f:"07-Convento-San-Ildefonso",        d:[84.9,69.6], m:"xutAUpvDc7W"},
+  {n:"08", es:"Casona de la Cuesta Camino",       en:"Casona de la Cuesta Camino",      f:"08-Casona-Cuesta-Camino",          d:[77.0,73.4], m:null},
+  {n:"09", es:"Casona de Cubillas",               en:"Casona de Cubillas",              f:"09-Casona-Cubillas",               d:[72.1,65.6], m:null},
+  {n:"10", es:"Casona de Pedro de Camino Mijarazo",en:"Casona de Pedro de Camino Mijarazo",f:"10-Casona-Pedro-Camino-Mijarazo",d:[71.7,62.7], m:null},
+  {n:"11", es:"Casona de Villanueva Castillo",    en:"Casona de Villanueva Castillo",   f:"11-Casona-Villanueva-Castillo",    d:[77.6,73.5], m:null},
+  {n:"12", es:"Casona Solar y Torre de Cubillas", en:"Casona Solar y Torre de Cubillas",f:"12-Casona-Solar-Torre-Cubillas",   d:[84.5,78.7], m:null},
+  {n:"13", es:"Casona de Pedro de Llavad Camino", en:"Casona de Pedro de Llavad Camino",f:"13-Casona-Pedro-Llavad-Camino",    d:[80.6,68.6], m:null}
+];
+
+const KEY = "bareyo-revision-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { store = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+function rec(n){ return store[n] || (store[n] = {state:"", note:""}); }
+
+const mmss = s => Math.floor(s/60) + ":" + String(Math.round(s%60)).padStart(2,"0");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const list = document.getElementById("list");
+
+list.innerHTML = SITES.map(s => {
+  const kind = s.m ? "iglesia" : "casona";
+  const r = rec(s.n);
+  const track = (lang, i) => {
+    const out = s.d[i] < 60 || s.d[i] > 90;
+    return `<div class="track">
+      <div class="tk">
+        <span class="tag">${lang === "es" ? "Castellano" : "English"}</span>
+        <span class="dur${out ? " out" : ""}">${mmss(s.d[i])}</span>
+      </div>
+      <audio controls preload="none" src="${s.f}_${lang}.mp3"></audio>
+    </div>`;
+  };
+  return `<article class="card" data-kind="${kind}" data-n="${s.n}" data-state="${esc(r.state)}">
+    <div class="head">
+      <div class="num">${s.n}</div>
+      <div class="titles">
+        <h2>${esc(s.es)}</h2>
+        ${s.es !== s.en ? `<p class="en">${esc(s.en)}</p>` : ""}
+      </div>
+      <span class="kind">${kind === "iglesia" ? "Iglesia" : "Casona"}</span>
+    </div>
+    <div class="pair">${track("es",0)}${track("en",1)}</div>
+    <div class="foot">
+      <button class="mark ok"    data-mark="ok"    aria-pressed="${r.state==="ok"}">Revisada</button>
+      <button class="mark issue" data-mark="issue" aria-pressed="${r.state==="issue"}">Con incidencia</button>
+      <span class="spacer"></span>
+      <a class="link" href="es/${s.n}.html">Página ES</a>
+      <a class="link" href="en/${s.n}.html">Página EN</a>
+      ${s.m ? `<a class="link tour" href="https://my.matterport.com/show/?m=${s.m}">Interior 3D</a>` : ""}
+    </div>
+    <div class="notes">
+      <textarea data-note placeholder="Notas sobre esta guía (pronunciación, datos, ritmo…)">${esc(r.note)}</textarea>
+    </div>
+  </article>`;
+}).join("");
+
+function refresh(){
+  let done = 0, issue = 0;
+  SITES.forEach(s => {
+    const st = rec(s.n).state;
+    if (st === "ok") done++;
+    if (st === "issue") issue++;
+  });
+  document.getElementById("t-done").textContent = done * 2;
+  document.getElementById("t-issue").textContent = issue * 2;
+  document.getElementById("t-meter").style.width = (done / SITES.length * 100) + "%";
+}
+
+const total = SITES.reduce((a,s) => a + s.d[0] + s.d[1], 0);
+document.getElementById("t-dur").textContent = mmss(total);
+document.getElementById("t-avg").textContent = mmss(total / 26);
+refresh();
+
+list.addEventListener("click", e => {
+  const b = e.target.closest("[data-mark]");
+  if (!b) return;
+  const card = b.closest(".card"), n = card.dataset.n, want = b.dataset.mark;
+  const r = rec(n);
+  r.state = (r.state === want) ? "" : want;
+  card.dataset.state = r.state;
+  card.querySelectorAll("[data-mark]").forEach(x =>
+    x.setAttribute("aria-pressed", String(r.state === x.dataset.mark)));
+  save(); refresh(); applyFilter();
+});
+
+list.addEventListener("input", e => {
+  if (!e.target.matches("[data-note]")) return;
+  rec(e.target.closest(".card").dataset.n).note = e.target.value;
+  save();
+});
+
+// un solo audio a la vez
+list.addEventListener("play", e => {
+  document.querySelectorAll("audio").forEach(a => { if (a !== e.target) a.pause(); });
+  e.target.playbackRate = rate;
+}, true);
+
+let rate = 1;
+document.querySelectorAll(".spd").forEach(b => b.addEventListener("click", () => {
+  rate = parseFloat(b.dataset.rate);
+  document.querySelectorAll(".spd").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  document.querySelectorAll("audio").forEach(a => a.playbackRate = rate);
+}));
+
+let filter = "all";
+function applyFilter(){
+  document.querySelectorAll(".card").forEach(c => {
+    const st = rec(c.dataset.n).state;
+    const show =
+      filter === "all"     ? true :
+      filter === "pending" ? st !== "ok" :
+      filter === "issue"   ? st === "issue" :
+                             c.dataset.kind === filter;
+    c.classList.toggle("hide", !show);
+  });
+}
+document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.filter;
+  document.querySelectorAll("[data-filter]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  applyFilter();
+}));
+</script>
+</body>
+</html>
