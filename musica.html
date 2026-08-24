@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Música de Bareyo</title>
+<meta name="description" content="Prueba de música de fondo para las audioguías: voz sola, cama musical y dos formas de mezclarlas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap">
+<style>
+  :root{
+    --ground:#EEF1EC; --surface:#FFFFFF; --surface-2:#F6F8F5;
+    --ink:#16241C; --muted:#5C7064; --line:#D5DED7;
+    --brand:#2F5744; --corten:#A6532A;
+    --header-bg:#2F5744; --header-ink:#FFFFFF;
+    --chip:#E3EAE4; --pick:#FBEFD6; --pick-ink:#7A5410;
+    --shadow:0 1px 2px rgba(22,36,28,.06), 0 6px 18px rgba(22,36,28,.06);
+    --r:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#101A15; --surface:#1A2721; --surface-2:#16211B;
+      --ink:#E4EDE6; --muted:#8FA898; --line:#2C3D34;
+      --brand:#7FB396; --corten:#E08E5A;
+      --header-bg:#16281F; --header-ink:#E4EDE6;
+      --chip:#243830; --pick:#3B3018; --pick-ink:#EBC77A;
+      --shadow:none;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#101A15; --surface:#1A2721; --surface-2:#16211B;
+    --ink:#E4EDE6; --muted:#8FA898; --line:#2C3D34;
+    --brand:#7FB396; --corten:#E08E5A;
+    --header-bg:#16281F; --header-ink:#E4EDE6;
+    --chip:#243830; --pick:#3B3018; --pick-ink:#EBC77A;
+    --shadow:none;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+       font-family:Archivo,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.55;
+       font-variant-numeric:tabular-nums}
+  .shell{max-width:720px;margin:0 auto;padding:0 20px 70px}
+  header.top{background:var(--header-bg);color:var(--header-ink);padding:30px 0 26px;margin-bottom:24px}
+  header.top .shell{padding-bottom:0}
+  .eyebrow{margin:0;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.7rem,4.2vw,2.4rem);
+     line-height:1.1;margin:.28em 0 .18em;text-wrap:balance}
+  .lede{margin:0;max-width:60ch;font-size:.95rem;opacity:.85}
+
+  h2.sec{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.05rem;
+         margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+        padding:15px 17px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .card.hero{border-left:4px solid var(--corten)}
+  .ch{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+  .ch h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.02rem;margin:0}
+  .badge{font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+         padding:3px 9px;border-radius:99px;background:var(--pick);color:var(--pick-ink)}
+  .meta{font-size:.78rem;color:var(--muted);margin-left:auto}
+  p.why{margin:0 0 10px;font-size:.87rem;color:var(--muted);max-width:58ch}
+  audio{width:100%;height:38px;display:block}
+  .note{margin:26px 0 0;padding:14px 16px;border-radius:var(--r);background:var(--surface);
+        border:1px solid var(--line);border-left:4px solid var(--brand);font-size:.87rem;color:var(--muted)}
+  .note b{color:var(--ink)}
+  a{color:var(--brand)}
+  :focus-visible{outline:2.5px solid var(--corten);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell">
+    <p class="eyebrow">Ayuntamiento de Bareyo &middot; Cantabria</p>
+    <h1>Música de Bareyo</h1>
+    <p class="lede">Prueba de cama musical para las audioguías, sobre la Iglesia de Santa María. Escucha primero la voz sola y luego las dos mezclas: la diferencia está en cómo se comporta la música cuando el narrador habla.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <h2 class="sec">Punto de partida</h2>
+
+  <div class="card">
+    <div class="ch"><h3>Voz sola</h3><span class="meta">1:28</span></div>
+    <p class="why">Lo que hay publicado ahora mismo. Correcta, pero seca.</p>
+    <audio controls preload="none" src="01-Iglesia-Santa-Maria-de-Bareyo_es.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <div class="ch"><h3>Cama musical sola</h3><span class="meta">1:35</span></div>
+    <p class="why">Cuerda sostenida, órgano lejano y piano suelto. Sin percusión y sin melodía que llame la atención, para que no compita con la voz.</p>
+    <audio controls preload="none" src="demo/musica-iglesia.mp3"></audio>
+  </div>
+
+  <h2 class="sec">Las dos mezclas</h2>
+
+  <div class="card">
+    <div class="ch"><h3>A · Mezcla simple</h3><span class="meta">1:35</span></div>
+    <p class="why">La música se queda fija y muy baja durante todo el recorrido. Es la opción segura: nunca tapa la voz, pero tampoco se luce cuando el narrador calla.</p>
+    <audio controls preload="none" src="demo/demo-A-mezcla-simple.mp3"></audio>
+  </div>
+
+  <div class="card hero">
+    <div class="ch"><h3>B · Con ducking</h3><span class="badge">Recomendada</span><span class="meta">1:30</span></div>
+    <p class="why">La música entra más arriba y se aparta sola en cuanto empieza la voz, volviendo a subir en las pausas y al final. Suena a producción de radio y es la que resuelve el problema de que la voz quede fría.</p>
+    <audio controls preload="none" src="demo/demo-B-con-ducking.mp3"></audio>
+  </div>
+
+  <h2 class="sec">Para el otro tipo de punto</h2>
+
+  <div class="card">
+    <div class="ch"><h3>Cama musical de casonas</h3><span class="meta">1:35</span></div>
+    <p class="why">Guitarra de nylon con arpegios lentos, más cálida y terrenal. La idea es que las 7 iglesias lleven una cama y las 6 casonas otra, para que el conjunto no suene monótono sin tener que componer 13 piezas distintas.</p>
+    <audio controls preload="none" src="demo/musica-casona.mp3"></audio>
+  </div>
+
+  <p class="note">
+    <b>Si te convence la B, no hay que rehacer nada más.</b> La mezcla se guarda con el mismo
+    nombre de archivo que la voz, así que las 26 páginas y los 26 enlaces de los QR
+    siguen funcionando sin tocar ni uno. Volver atrás también es fácil: los originales
+    solo con voz están guardados aparte.
+    <br><br>
+    Estas dos camas son la primera prueba. Se puede ajustar el carácter (más o menos
+    cuerda, más aire, más lento) y también cuánto se aparta la música cuando entra la voz.
+  </p>
+
+</div>
+</body>
+</html>
