@@ -135,9 +135,14 @@
 
   <p class="note">
     <b>De dónde salen estos textos.</b> El guion original no se guardó en su día, así que
-    se ha recuperado transcribiendo el mp3 que está publicado. Ya se han corregido
-    automáticamente 32 nombres propios mal transcritos, pero quedan otros que solo tú
-    puedes resolver: aparecen marcados en ámbar bajo cada texto.
+    se ha recuperado transcribiendo el mp3 publicado. Se han corregido 107 errores de
+    la transcripción: nombres propios y también frases que la máquina rompió
+    (&laquo;la iglesia que <i>besó</i> hoy&raquo;, &laquo;<i>gran desornamentos</i>&raquo;,
+    &laquo;that <i>apps</i>&raquo;). Aun así, <b>léelo entero</b>: el marcado en ámbar
+    solo avisa de nombres concretos, no detecta una frase mal construida.
+    Quedan sin confirmar el barrio de Ajo que la transcripción da como
+    &laquo;Lúrcia&raquo; / &laquo;La Shia&raquo;, y los apellidos
+    Sisniega, Pobés y Vélez de Hontanilla.
     <b>Objetivo de duración:</b> 60&ndash;90&nbsp;s &mdash; unas 130&ndash;195 palabras en
     castellano y 155&ndash;235 en inglés.
   </p>
@@ -146,12 +151,16 @@
 <script>
 const KEY = "bareyo-guiones-v1";
 // palabras que casi seguro estan mal transcritas
-const SUSPECT = ["Cubilas","Guemis","Guemes","Mijarrazo","Sopollo","Pedroco","Solorsano",
-  "Solórthano","Solorthano","Póvez","Pobés","Hontania","Hontanila","Ontanilla","Cisnierra",
-  "Cisñega","Lúrcia","Quintres","Quintress","Shia","Thanu","Turz","Tomate","Icarera","Navar",
-  "Solor","Varello","Barreo","Berejo","Bereo","Baraeo","Yavad","Aho","Cassona","Monisterio",
-  "despliera","Barello","Kubilas","Kubias","Sopoy","Mijaraso",
-  "apps","aps","Bareo","Guemes","Solorzano","Velez"];
+// Nombres que NO he podido resolver y necesitan tu criterio, más una red de
+// seguridad con las transcripciones erróneas ya corregidas (por si reaparecen).
+const SUSPECT = [
+  // pendientes de confirmar
+  "Lúrcia","Shia","Sisniega","Pobés","Quintres","Hontanilla","Carrera",
+  // ya corregidas: si vuelven a salir, es que algo se ha desecho
+  "Cubilas","Guemis","Mijarrazo","Sopollo","Pedroco","Solorsano","Solórthano",
+  "Póvez","Hontania","Hontanila","Ontanilla","Cisnierra","Cisñega","Quintress",
+  "Thanu","Turz","Icarera","Navar","Varello","Barreo","Berejo","Bereo","Baraeo",
+  "Yavad","Aho","Cassona","Monisterio","despliera","Kubilas","Kubias","apps"];
 // palabras/s medidas sobre el audio actual
 const WPS = {es: 2.15, en: 2.60};
 const RANGE = {es: [130,195], en: [155,235]};
