@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de enlaces</title>
+<meta name="description" content="Los 33 QR de Bareyo con su enlace corto y su destino, listos para copiar y pegar en switchy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --ground:#EEF1EC; --surface:#FFFFFF; --surface-2:#F6F8F5;
+    --ink:#16241C; --muted:#5C7064; --line:#D5DED7;
+    --brand:#2F5744; --brand-ink:#FFFFFF; --corten:#A6532A;
+    --header-bg:#2F5744; --header-ink:#FFFFFF;
+    --ok:#3F7A55; --chip:#E3EAE4;
+    --shadow:0 1px 2px rgba(22,36,28,.06), 0 5px 14px rgba(22,36,28,.06);
+    --r:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#101A15; --surface:#1A2721; --surface-2:#16211B;
+      --ink:#E4EDE6; --muted:#8FA898; --line:#2C3D34;
+      --brand:#7FB396; --brand-ink:#0E1712; --corten:#E08E5A;
+      --header-bg:#16281F; --header-ink:#E4EDE6;
+      --ok:#6FBF8B; --chip:#243830; --shadow:none;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#101A15; --surface:#1A2721; --surface-2:#16211B;
+    --ink:#E4EDE6; --muted:#8FA898; --line:#2C3D34;
+    --brand:#7FB396; --brand-ink:#0E1712; --corten:#E08E5A;
+    --header-bg:#16281F; --header-ink:#E4EDE6;
+    --ok:#6FBF8B; --chip:#243830; --shadow:none;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+       font-family:Archivo,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.5;
+       font-variant-numeric:tabular-nums}
+  .shell{max-width:1000px;margin:0 auto;padding:0 18px 80px}
+  header.top{background:var(--header-bg);color:var(--header-ink);padding:26px 0 22px;margin-bottom:18px}
+  header.top .shell{padding-bottom:0}
+  .eyebrow{margin:0;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.9rem;line-height:1.1;
+     margin:.3em 0 .2em;text-wrap:balance}
+  .lede{margin:0;max-width:64ch;font-size:.92rem;opacity:.85}
+
+  .bar{position:sticky;top:0;z-index:5;background:var(--surface);border:1px solid var(--line);
+       border-radius:var(--r);padding:10px 14px;margin-bottom:14px;box-shadow:var(--shadow);
+       display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .lbl{font-size:.66rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .bar b{font-family:Fraunces,Georgia,serif;font-size:1.15rem}
+  .meter{flex:1 1 120px;height:6px;border-radius:99px;background:var(--chip);overflow:hidden;min-width:80px}
+  .meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
+  button{font:inherit;color:inherit}
+  .lnk{background:none;border:none;color:var(--muted);font-size:.78rem;text-decoration:underline;cursor:pointer;padding:4px}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);
+        border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:13px;overflow:hidden}
+  .card[data-kind="casona"]{border-left-color:var(--line)}
+  .head{display:flex;gap:11px;align-items:center;padding:11px 14px 9px}
+  .num{width:31px;height:31px;flex:0 0 auto;border-radius:8px;background:var(--chip);color:var(--brand);
+       display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:.92rem}
+  .card[data-kind="casona"] .num{color:var(--corten)}
+  .head h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1rem;margin:0;flex:1 1 auto}
+  .kind{font-size:.63rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        padding:3px 8px;border-radius:99px;background:var(--chip);color:var(--muted)}
+
+  .qr{border-top:1px solid var(--line);padding:11px 14px;display:grid;gap:8px;
+      grid-template-columns:44px 1fr 1fr auto;align-items:center}
+  @media(max-width:760px){ .qr{grid-template-columns:44px 1fr;} .qr .act{grid-column:1/-1} }
+  .qr.done{background:var(--surface-2)}
+  .tag{font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .fld{min-width:0}
+  .fld .cap{font-size:.63rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+            color:var(--muted);margin-bottom:3px}
+  .val{display:flex;gap:5px;align-items:stretch}
+  .val code{flex:1 1 auto;min-width:0;font-family:"IBM Plex Mono",ui-monospace,monospace;
+            font-size:.78rem;background:var(--surface-2);border:1px solid var(--line);
+            border-radius:7px;padding:6px 8px;overflow:hidden;text-overflow:ellipsis;
+            white-space:nowrap;user-select:all}
+  .cp{flex:0 0 auto;border:1px solid var(--line);background:transparent;border-radius:7px;
+      padding:6px 10px;font-size:.75rem;font-weight:600;cursor:pointer}
+  .cp:hover{border-color:var(--brand);color:var(--brand)}
+  .cp.done{background:var(--ok);border-color:var(--ok);color:#fff}
+  .act{display:flex;gap:6px;align-items:center}
+  a.ed{text-decoration:none;background:var(--brand);color:var(--brand-ink);border-radius:7px;
+       padding:7px 11px;font-size:.76rem;font-weight:600;white-space:nowrap}
+  .chk{border:1px solid var(--line);background:transparent;border-radius:7px;padding:6px 9px;
+       font-size:.85rem;cursor:pointer;line-height:1}
+  .chk[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+  :focus-visible{outline:2.5px solid var(--corten);outline-offset:2px;border-radius:7px}
+
+  .note{margin:20px 0 16px;padding:13px 16px;border-radius:var(--r);background:var(--surface);
+        border:1px solid var(--line);border-left:4px solid var(--corten);font-size:.87rem;color:var(--muted)}
+  .note b{color:var(--ink)}
+  .note.info{border-left-color:var(--brand)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell">
+    <p class="eyebrow">Ayuntamiento de Bareyo &middot; Cantabria</p>
+    <h1>Hoja de enlaces</h1>
+    <p class="lede">Los 33 QR con su enlace corto y su destino. Cada fila abre directamente su ficha en switchy y copia el destino de un clic.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <p class="note info" style="margin-top:0">
+    <b>Los 33 ya están puestos y verificados.</b> Esta hoja es para que lo confirmes tú
+    a mano, no para arreglar nada. <b>Enlace corto</b> es lo que tiene que llevar dentro
+    el QR del cartel; <b>Destino</b> es lo que debe figurar en el campo &laquo;Enlace&raquo;
+    de switchy. Marca el ✓ de cada fila conforme la revises.
+  </p>
+
+  <div class="bar">
+    <span class="lbl">Revisadas</span><b id="done">0</b><span class="lbl">de 33</span>
+    <div class="meter"><i id="meter"></i></div>
+    <button class="lnk" id="copyall">Copiar todo como tabla</button>
+    <button class="lnk" id="reset">Empezar de cero</button>
+  </div>
+
+  <div id="list"></div>
+
+  <p class="note">
+    <b>Ojo con la Ermita de San Roque.</b> Su QR de interior 3D es el único que no
+    existía: no hay ningún <code>3d ….svg</code> en su carpeta de Drive. Para ese hay
+    que descargar el QR desde switchy (icono del código en su ficha) y pasárselo a Lucía.
+    Los otros seis sí están ya dibujados en Drive.
+  </p>
+
+</div>
+
+<script>
+const B = "https://clotitec.github.io/bareyo-audioguias/";
+const M = "https://my.matterport.com/show/?m=";
+// nº, nombre, tipo, códigoES, códigoEN, slug3D, matterport3D
+const SITES = [
+ ["01","Iglesia de Santa María de Bareyo","iglesia","s618","s616","swiy.co/s60D","GX3uKCx4Y7Z"],
+ ["02","Iglesia de San Martín de Tours","iglesia","s619","s61C","swiy.co/s607","irtzhtLNSEY"],
+ ["03","Iglesia de San Vicente Mártir","iglesia","s61D","s61E","swiy.co/s60H","ayHJDVioJ3J"],
+ ["04","Santuario de San Pedro de Sopoyo","iglesia","s61I","s61A","swiy.co/s60A","HhW2rUVukWt"],
+ ["05","Ermita de San Roque","iglesia","s61M","s61L","hi.switchy.io/_At4","Anrbfrk1r83"],
+ ["06","Ermita de San Julián","iglesia","s61J","s61H","swiy.co/s609","jRKb9SMvGgV"],
+ ["07","Convento de San Ildefonso","iglesia","s61F","s61G","swiy.co/s604","xutAUpvDc7W"],
+ ["08","Casona de la Cuesta Camino","casona","s614","s613",null,null],
+ ["09","Casona de Cubillas","casona","s60Z","s60Y",null,null],
+ ["10","Casona de Pedro de Camino Mijarazo","casona","s612","s611",null,null],
+ ["11","Casona de Villanueva Castillo","casona","s60V","s60W",null,null],
+ ["12","Casona Solar y Torre de Cubillas","casona","s60R","s60U",null,null],
+ ["13","Casona de Pedro de Llavad Camino","casona","s610","s60_",null,null]
+];
+
+const KEY = "bareyo-enlaces-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ store = {}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// devuelve todas las filas como objetos planos
+function filas(){
+  const out = [];
+  SITES.forEach(([n,name,kind,es,en,slug,mp]) => {
+    out.push({id:n+"-es", n, name, tag:"ES", corto:"https://swiy.co/"+es,
+              destino:B+"es/"+n+".html", edit:"https://www.switchy.io/11811/create/swiy.co/"+es,
+              que:"Audioguía en castellano"});
+    out.push({id:n+"-en", n, name, tag:"EN", corto:"https://swiy.co/"+en,
+              destino:B+"en/"+n+".html", edit:"https://www.switchy.io/11811/create/swiy.co/"+en,
+              que:"Audio guide in English"});
+    if (slug) out.push({id:n+"-3d", n, name, tag:"3D", corto:"https://"+slug,
+              destino:M+mp, edit:"https://www.switchy.io/11811/create/"+slug,
+              que:"Visita del interior en 3D"});
+  });
+  return out;
+}
+const FILAS = filas();
+
+document.getElementById("list").innerHTML = SITES.map(([n,name,kind]) => {
+  const mias = FILAS.filter(f => f.n === n);
+  return `<article class="card" data-kind="${kind}">
+    <div class="head"><div class="num">${n}</div><h2>${esc(name)}</h2>
+      <span class="kind">${kind}</span></div>
+    ${mias.map(f => `<div class="qr${store[f.id]?" done":""}" data-id="${f.id}">
+      <span class="tag">${f.tag}</span>
+      <div class="fld">
+        <div class="cap">Enlace corto · va en el QR</div>
+        <div class="val"><code>${esc(f.corto)}</code>
+          <button class="cp" data-copy="${esc(f.corto)}">Copiar</button></div>
+      </div>
+      <div class="fld">
+        <div class="cap">Destino · pegar en switchy</div>
+        <div class="val"><code>${esc(f.destino)}</code>
+          <button class="cp" data-copy="${esc(f.destino)}">Copiar</button></div>
+      </div>
+      <div class="act">
+        <a class="ed" href="${f.edit}" target="_blank" rel="noopener">Abrir ficha</a>
+        <button class="chk" data-chk aria-pressed="${!!store[f.id]}" title="${esc(f.que)}">✓</button>
+      </div>
+    </div>`).join("")}
+  </article>`;
+}).join("");
+
+function refresh(){
+  const d = FILAS.filter(f => store[f.id]).length;
+  document.getElementById("done").textContent = d;
+  document.getElementById("meter").style.width = (d/FILAS.length*100)+"%";
+}
+refresh();
+
+async function copiar(txt, btn){
+  const antes = btn.textContent;
+  try { await navigator.clipboard.writeText(txt); }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(_){}
+    ta.remove();
+  }
+  btn.textContent = "Copiado"; btn.classList.add("done");
+  setTimeout(()=>{ btn.textContent = antes; btn.classList.remove("done"); }, 1200);
+}
+
+document.getElementById("list").addEventListener("click", e => {
+  const cp = e.target.closest("[data-copy]");
+  if (cp) { copiar(cp.dataset.copy, cp); return; }
+  const ch = e.target.closest("[data-chk]");
+  if (ch) {
+    const row = ch.closest(".qr"), id = row.dataset.id;
+    store[id] = !store[id];
+    ch.setAttribute("aria-pressed", String(!!store[id]));
+    row.classList.toggle("done", !!store[id]);
+    save(); refresh();
+  }
+});
+
+document.getElementById("copyall").addEventListener("click", e => {
+  const t = ["Nº\tSitio\tQR\tEnlace corto\tDestino"];
+  FILAS.forEach(f => t.push([f.n, f.name, f.tag, f.corto, f.destino].join("\t")));
+  copiar(t.join("\n"), e.target);
+});
+document.getElementById("reset").addEventListener("click", () => {
+  store = {}; save();
+  document.querySelectorAll(".qr").forEach(r => r.classList.remove("done"));
+  document.querySelectorAll("[data-chk]").forEach(b => b.setAttribute("aria-pressed","false"));
+  refresh();
+});
+</script>
+</body>
+</html>
