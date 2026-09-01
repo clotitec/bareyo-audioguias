@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los 33 QR definitivos</title>
+<meta name="description" content="Los 33 códigos QR de los 13 tótems de Bareyo, listos como archivo, con enlace a la carpeta de Drive para descargarlos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --ground:#EEF1EC; --surface:#FFFFFF; --surface-2:#F6F8F5;
+    --ink:#16241C; --muted:#5C7064; --line:#D5DED7;
+    --brand:#2F5744; --brand-ink:#FFFFFF; --corten:#A6532A; --corten-soft:#F3E3D7;
+    --header-bg:#2F5744; --header-ink:#FFFFFF;
+    --warn:#B9791F; --warn-soft:#FAEFDB;
+    --shadow:0 1px 2px rgba(22,36,28,.06), 0 5px 14px rgba(22,36,28,.06);
+    --r:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#101A15; --surface:#1A2721; --surface-2:#16211B;
+      --ink:#E4EDE6; --muted:#8FA898; --line:#2C3D34;
+      --brand:#7FB396; --brand-ink:#0E1712; --corten:#E08E5A; --corten-soft:#3A2718;
+      --header-bg:#16281F; --header-ink:#E4EDE6;
+      --warn:#E3AB5A; --warn-soft:#3A2C15; --shadow:none;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#101A15; --surface:#1A2721; --surface-2:#16211B;
+    --ink:#E4EDE6; --muted:#8FA898; --line:#2C3D34;
+    --brand:#7FB396; --brand-ink:#0E1712; --corten:#E08E5A; --corten-soft:#3A2718;
+    --header-bg:#16281F; --header-ink:#E4EDE6;
+    --warn:#E3AB5A; --warn-soft:#3A2C15; --shadow:none;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+       font-family:Archivo,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.5}
+  .shell{max-width:880px;margin:0 auto;padding:0 18px 80px}
+  header.top{background:var(--header-bg);color:var(--header-ink);padding:30px 0 26px;margin-bottom:22px}
+  header.top .shell{padding-bottom:0}
+  .eyebrow{margin:0;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:2rem;line-height:1.12;
+     margin:.3em 0 .2em;text-wrap:balance}
+  .lede{margin:0;max-width:64ch;font-size:.94rem;opacity:.9}
+  h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.2rem;margin:0 0 8px}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+        box-shadow:var(--shadow);padding:18px 20px;margin-bottom:18px}
+  .card.corten{border-left:4px solid var(--corten)}
+  .card.warn{border-left:4px solid var(--warn);background:var(--warn-soft)}
+  .card p{margin:6px 0 0;font-size:.92rem;color:var(--muted)}
+  .card p:first-child{margin-top:0}
+  .card code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88em;
+             background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+  a.drive-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    background:var(--brand);color:var(--brand-ink);border-radius:9px;padding:12px 18px;
+    font-weight:600;font-size:.95rem;margin-top:10px}
+  a.drive-btn:hover{filter:brightness(1.08)}
+
+  table.qrtable{width:100%;border-collapse:collapse;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  table.qrtable th,table.qrtable td{padding:9px 12px;text-align:left;font-size:.85rem;
+    border-bottom:1px solid var(--line)}
+  table.qrtable th{background:var(--surface-2);font-size:.68rem;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  table.qrtable tr:last-child td{border-bottom:none}
+  table.qrtable td.n{font-family:Fraunces,Georgia,serif;color:var(--muted);width:2em}
+  table.qrtable code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.82em}
+  .tablewrap{overflow-x:auto;margin-bottom:24px}
+  .tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--surface-2);
+    color:var(--muted);margin-right:4px}
+  .tag.corten{color:var(--corten)}
+  footer{margin-top:30px;font-size:.78rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell">
+    <p class="eyebrow">Ayuntamiento de Bareyo · Cantabria</p>
+    <h1>Los 33 QR definitivos</h1>
+    <p class="lede">Los códigos correctos ya existen como archivo para los 13 tótems (7 en corten monumental, 6 en corten baja altura). Están verificados uno a uno y organizados en Drive, listos para maquetar.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <div class="card corten">
+    <p><b>El QR que hay ahora impreso en los carteles no es este.</b> El arte maquetado de los 19 carteles (7 iglesias + 11 casonas + 1 aparte) lleva un QR de prueba que apunta a Wikipedia — se quedó puesto en la maqueta y no llegó a sustituirse. Los enlaces de abajo son los buenos: solo falta reemplazar la imagen del QR en el diseño.</p>
+    <a class="drive-btn" href="https://drive.google.com/drive/folders/1qsii8jAFMloUj8ccZIjro9qtnlHnT2AO" target="_blank" rel="noopener">Abrir la carpeta de Drive (33 SVG) →</a>
+  </div>
+
+  <div class="card warn">
+    <p><b>Un código sin confirmar del todo:</b> el QR de "interior en 3D" de la Ermita de San Roque (05) no se ha podido verificar por software pese a tener la misma estructura que los demás. Antes de dar por bueno ese cartel, escanéalo con el móvil.</p>
+  </div>
+
+  <h2>Qué QR va en cada tótem</h2>
+  <div class="tablewrap">
+  <table class="qrtable">
+    <tr><th>Nº</th><th>Tótem</th><th>Material</th><th>ES</th><th>EN</th><th>3D</th></tr>
+    <tr><td class="n">01</td><td>Iglesia de Santa María de Bareyo</td><td><span class="tag corten">corten monumental</span></td><td><code>s618</code></td><td><code>s616</code></td><td><code>s60D</code></td></tr>
+    <tr><td class="n">02</td><td>Iglesia de San Martín de Tours</td><td><span class="tag corten">corten monumental</span></td><td><code>s619</code></td><td><code>s61C</code></td><td><code>s607</code></td></tr>
+    <tr><td class="n">03</td><td>Iglesia de San Vicente Mártir</td><td><span class="tag corten">corten monumental</span></td><td><code>s61D</code></td><td><code>s61E</code></td><td><code>s60H</code></td></tr>
+    <tr><td class="n">04</td><td>Santuario de San Pedro de Sopoyo</td><td><span class="tag corten">corten monumental</span></td><td><code>s61I</code></td><td><code>s61A</code></td><td><code>s60A</code></td></tr>
+    <tr><td class="n">05</td><td>Ermita de San Roque</td><td><span class="tag corten">corten monumental</span></td><td><code>s61M</code></td><td><code>s61L</code></td><td><code>_At4</code> ⚠️</td></tr>
+    <tr><td class="n">06</td><td>Ermita de San Julián</td><td><span class="tag corten">corten monumental</span></td><td><code>s61J</code></td><td><code>s61H</code></td><td><code>s609</code></td></tr>
+    <tr><td class="n">07</td><td>Convento de San Ildefonso</td><td><span class="tag corten">corten monumental</span></td><td><code>s61F</code></td><td><code>s61G</code></td><td><code>s604</code></td></tr>
+    <tr><td class="n">08</td><td>Casona de la Cuesta Camino</td><td><span class="tag">corten baja altura</span></td><td><code>s614</code></td><td><code>s613</code></td><td>—</td></tr>
+    <tr><td class="n">09</td><td>Casona de Cubillas</td><td><span class="tag">corten baja altura</span></td><td><code>s60Z</code></td><td><code>s60Y</code></td><td>—</td></tr>
+    <tr><td class="n">10</td><td>Casona Pedro de Camino Mijarazo</td><td><span class="tag">corten baja altura</span></td><td><code>s612</code></td><td><code>s611</code></td><td>—</td></tr>
+    <tr><td class="n">11</td><td>Casona Villanueva Castillo</td><td><span class="tag">corten baja altura</span></td><td><code>s60V</code></td><td><code>s60W</code></td><td>—</td></tr>
+    <tr><td class="n">12</td><td>Casona Solar y Torre de Cubillas</td><td><span class="tag">corten baja altura</span></td><td><code>s60R</code></td><td><code>s60U</code></td><td>—</td></tr>
+    <tr><td class="n">13</td><td>Casona Pedro de Llavad Camino</td><td><span class="tag">corten baja altura</span></td><td><code>s610</code></td><td><code>s60_</code></td><td>—</td></tr>
+  </table>
+  </div>
+
+  <p class="lede" style="margin-bottom:6px">Los archivos en Drive están nombrados igual: <code>NN-ES/EN/3D-Sitio-código.svg</code>. Cada QR de la barra inferior del cartel se distingue por la bandera al lado, no por el propio dibujo del código — los dos QR de prueba impresos ahora se ven distintos entre sí pero llevan al mismo sitio equivocado.</p>
+
+  <footer>Generado el 01-sep-2026. Ver también la <a href="enlaces.html">hoja de enlaces de switchy</a> y el <a href="comprobar.html">comprobador de campo</a>.</footer>
+
+</div>
+</body>
+</html>
